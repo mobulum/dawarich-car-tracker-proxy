@@ -26,12 +26,14 @@ dawarich-car-tracker-proxy (always on, Node.js 24 + SQLite WAL)
 
 ## Supported Ingestion Protocols
 
-| Method | Path | Offline Response |
-| :--- | :--- | :--- |
-| `POST` | `/api/v1/overland/batches` | `201 {"result":"ok","buffered":true}` |
-| `POST` | `/api/v1/owntracks/points` | `200 []` |
-| `POST` | `/api/v1/traccar/points` | `200 []` |
-| `POST` | `/api/v1/points` | `201 {"result":"ok","buffered":true}` |
+| Method | Path | Offline Response | Notes |
+| :--- | :--- | :--- | :--- |
+| `POST` | `/api/v1/overland/batches` | `201 {"result":"ok","buffered":true}` | Overland / Dawarich Car Tracker |
+| `POST` | `/api/v1/owntracks/points` | `200 []` | OwnTracks |
+| `POST` | `/api/v1/traccar/points` | `200 []` | **Traccar Client v9+ only** (JSON `POST` format) |
+| `POST` | `/api/v1/points` | `201 {"result":"ok","buffered":true}` | Dawarich points API |
+
+> **Note:** Only **Traccar Client v9+** is supported for Traccar offline buffering (`POST /api/v1/traccar/points` JSON format). Older Traccar Client versions (v8 and earlier using query-string `GET`/`POST` formats) are not supported.
 
 All other paths (web UI, `/users/sign_in`, `/api/v1/auth/*`, `/api/v1/users/me`, assets) pass through transparently when Dawarich is online and return a clean `503` (JSON for `/api/*`, dark status HTML for browsers) when offline.
 
@@ -53,6 +55,24 @@ Pre-built multi-arch images (`linux/amd64`, `linux/arm64`) are published to GitH
    ```
    *(To build locally from source instead, uncomment `build: .` in `docker-compose.yml` and run `docker compose up -d --build`.)*
 3. Point your reverse proxy (Traefik / Nginx / Caddy) or Cloudflare Tunnel at `http://<proxy-host>:3011` instead of Dawarich directly.
+
+## Updating
+
+To update an existing installation using the pre-built GHCR image:
+
+```bash
+cd /path/to/dawarich-car-tracker-proxy
+docker compose pull && docker compose up -d
+```
+
+If you build locally from source instead:
+
+```bash
+cd /path/to/dawarich-car-tracker-proxy
+git pull && docker compose up -d --build
+```
+
+> **Note:** Never run `docker compose down -v` when updating — doing so deletes the `/data` volume containing any buffered offline GPS points.
 
 ## Offline API Key Validation
 
