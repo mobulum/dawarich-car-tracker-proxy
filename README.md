@@ -87,6 +87,20 @@ pnpm test
 pnpm build
 ```
 
+## Releasing
+
+Releases are automated via `.github/workflows/release.yml`:
+
+1. Bump `"version"` in `package.json`, run `pnpm typecheck && pnpm test && pnpm build`, commit, and push to `main`.
+2. Create and push a SemVer tag:
+   ```bash
+   git tag -a vX.Y.Z -m "Release vX.Y.Z"
+   git push origin vX.Y.Z
+   ```
+3. GitHub Actions automatically verifies the build, pushes multi-arch images (`linux/amd64`, `linux/arm64`) to `ghcr.io/mobulum/dawarich-car-tracker-proxy` (`:X.Y.Z`, `:vX.Y.Z`, `:X.Y`, `:latest`), and creates the GitHub Release attaching `docker-compose.yml`, `.env.example`, and `scripts/flush-proxy.sh`.
+4. Verify with `gh release view vX.Y.Z --repo mobulum/dawarich-car-tracker-proxy` and `docker manifest inspect ghcr.io/mobulum/dawarich-car-tracker-proxy:latest`.
+5. Update running instances with `docker compose pull && docker compose up -d` (preserves the `/data` volume).
+
 ## License
 
 [MIT](LICENSE)
