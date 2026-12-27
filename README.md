@@ -37,7 +37,9 @@ All other paths (web UI, `/users/sign_in`, `/api/v1/auth/*`, `/api/v1/users/me`,
 
 ## Quick Start (Docker Compose)
 
-1. Copy `.env.example` to `.env` and fill in your values:
+Pre-built multi-arch images (`linux/amd64`, `linux/arm64`) are published to GitHub Container Registry (`ghcr.io/mobulum/dawarich-car-tracker-proxy:latest`).
+
+1. Download `docker-compose.yml` and `.env.example` (from this repository or the latest GitHub Release), copy `.env.example` to `.env`, and fill in your values:
    ```bash
    cp .env.example .env
    ```
@@ -45,10 +47,11 @@ All other paths (web UI, `/users/sign_in`, `/api/v1/auth/*`, `/api/v1/users/me`,
    ```bash
    openssl rand -hex 32
    ```
-2. Start the container:
+2. Pull the image and start the container:
    ```bash
-   docker compose up -d --build
+   docker compose pull && docker compose up -d
    ```
+   *(To build locally from source instead, uncomment `build: .` in `docker-compose.yml` and run `docker compose up -d --build`.)*
 3. Point your reverse proxy (Traefik / Nginx / Caddy) or Cloudflare Tunnel at `http://<proxy-host>:3011` instead of Dawarich directly.
 
 ## Offline API Key Validation

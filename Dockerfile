@@ -9,6 +9,10 @@ COPY src ./src
 RUN pnpm build
 
 FROM node:24-alpine AS runner
+LABEL org.opencontainers.image.title="dawarich-car-tracker-proxy" \
+      org.opencontainers.image.description="Store-and-forward reverse proxy and offline SQLite buffer for self-hosted Dawarich" \
+      org.opencontainers.image.source="https://github.com/mobulum/dawarich-car-tracker-proxy" \
+      org.opencontainers.image.licenses="MIT"
 WORKDIR /app
 ENV NODE_ENV=production
 ENV PORT=3011

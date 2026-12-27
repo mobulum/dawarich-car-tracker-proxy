@@ -1,6 +1,8 @@
 services:
   dawarich-proxy:
-    build: .
+    image: ghcr.io/mobulum/dawarich-car-tracker-proxy:latest
+    # Uncomment to build locally instead of pulling from GHCR:
+    # build: .
     container_name: dawarich-proxy
     restart: unless-stopped
     env_file:
