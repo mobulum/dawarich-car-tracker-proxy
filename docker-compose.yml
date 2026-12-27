@@ -1,0 +1,19 @@
+services:
+  dawarich-proxy:
+    build: .
+    container_name: dawarich-proxy
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "${PORT:-3011}:${PORT:-3011}"
+    volumes:
+      - dawarich_proxy_data:/data
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  dawarich_proxy_data:
